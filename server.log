@@ -1,0 +1,1135 @@
+
+> grantflow@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.4 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.31.235:3000
+- Environments: .env.local
+✓ Ready in 224ms
+- Cache Components enabled
+
+[grants/feed] JSON parse failed
+  Content-Type: text/html;charset=utf-8
+  Body:         <!DOCTYPE html><html  lang="en" data-capo=""><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/js/uswds-init.min.js"></script>
+<script src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=HHS&subagency=ASFR&sdor=grants.gov" id="_fed_an_ua_tag"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/css/uswds.min.css">
+<style>body…
+[0m[7m Cache [0m [grants/feed] JSON parse failed
+  Content-Type: text/html;charset=utf-8
+  Body:         <!DOCTYPE html><html  lang="en" data-capo=""><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/js/uswds-init.min.js"></script>
+<script src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=HHS&subagency=ASFR&sdor=grants.gov" id="_fed_an_ua_tag"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/css/uswds.min.css">
+<style>body…
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /dashboard 200 in 3.3s (next.js: 106ms, proxy.ts: 1248ms, application-code: 1990ms)
+[grants/feed] JSON parse failed
+  Content-Type: text/html;charset=utf-8
+  Body:         <!DOCTYPE html><html  lang="en" data-capo=""><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/js/uswds-init.min.js"></script>
+<script src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=HHS&subagency=ASFR&sdor=grants.gov" id="_fed_an_ua_tag"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/css/uswds.min.css">
+<style>body…
+[0m[7m Cache [0m [grants/feed] JSON parse failed
+  Content-Type: text/html;charset=utf-8
+  Body:         <!DOCTYPE html><html  lang="en" data-capo=""><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/js/uswds-init.min.js"></script>
+<script src="https://dap.digitalgov.gov/Universal-Federated-Analytics-Min.js?agency=HHS&subagency=ASFR&sdor=grants.gov" id="_fed_an_ua_tag"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/uswds/3.3.0/css/uswds.min.css">
+<style>body…
+ GET /api/grants/feed 502 in 883ms (next.js: 317ms, proxy.ts: 1518µs, application-code: 564ms)
+✓ Compiled in 95ms
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /dashboard, had cookie: true)
+✓ Compiled in 83ms
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.6s (next.js: 21ms, proxy.ts: 10.5s, application-code: 60ms)
+✓ Compiled in 25ms
+✓ Compiled in 16ms
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard 200 in 3.2s (next.js: 18ms, proxy.ts: 298ms, application-code: 2.8s)
+ POST /login 303 in 4.6s (next.js: 7ms, proxy.ts: 27ms, application-code: 4.6s)
+  └─ ƒ login(null, {}) in 1405ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /dashboard, had cookie: true)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.6s (next.js: 5ms, proxy.ts: 10.5s, application-code: 18ms)
+ GET /dashboard 200 in 1388ms (next.js: 9ms, proxy.ts: 351ms, application-code: 1028ms)
+ POST /login 303 in 2.3s (next.js: 5ms, proxy.ts: 31ms, application-code: 2.3s)
+  └─ ƒ login(null, {}) in 850ms app/(auth)/actions.ts
+✓ Compiled in 71ms
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /dashboard, had cookie: true)
+✓ Compiled in 74ms
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.6s (next.js: 5ms, proxy.ts: 10.5s, application-code: 40ms)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /dashboard, had cookie: true)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /dashboard, had cookie: true)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.6s (next.js: 5ms, proxy.ts: 10.6s, application-code: 60ms)
+✓ Compiled in 227ms
+[browser] Uncaught TypeError: Cannot read properties of undefined (reading 'toLocaleString')
+    at GrantFeedSection (app/(dashboard)/dashboard/grant-feed-section.tsx:152:82)
+    at Set.forEach (<anonymous>)
+    at DashboardPage (app/(dashboard)/dashboard/page.tsx:87:10)
+  150 | ...r justify-between px-4 py-2.5 border-t border-zinc-800 bg-zinc-950">
+  151 | ...t-[11px] text-zinc-500">
+> 152 | ...g()}–{end.toLocaleString()} of {totalCount.toLocaleString()} total
+      |                                             ^
+  153 | ...
+  154 | ...ter gap-2">
+  155 | ...
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.6s (next.js: 11ms, proxy.ts: 10.6s, application-code: 35ms)
+[browser] Uncaught Error: Rendered more hooks than during the previous render.
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.5s (next.js: 3ms, proxy.ts: 10.4s, application-code: 17ms)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /dashboard, had cookie: true)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /, had cookie: true)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.7s (next.js: 5ms, proxy.ts: 10.5s, application-code: 109ms)
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login 200 in 10.7s (next.js: 4ms, proxy.ts: 6ms, application-code: 10.7s)
+  └─ ƒ login(null, {}) in 10680ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login 200 in 10.7s (next.js: 7ms, proxy.ts: 7ms, application-code: 10.7s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 10667ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login 200 in 10.7s (next.js: 6ms, proxy.ts: 6ms, application-code: 10.7s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 10708ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login 200 in 10.6s (next.js: 4ms, proxy.ts: 10.5s, application-code: 80ms)
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login 200 in 10.7s (next.js: 4ms, proxy.ts: 6ms, application-code: 10.7s)
+  └─ ƒ login(null, {}) in 10704ms app/(auth)/actions.ts
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard 200 in 3.0s (next.js: 23ms, proxy.ts: 389ms, application-code: 2.6s)
+ POST /login 303 in 4.0s (next.js: 12ms, proxy.ts: 10ms, application-code: 4.0s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 971ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[proxy] getUser() → null → /login  (from: /dashboard, had cookie: true)
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ GET /login?page=2 200 in 10.6s (next.js: 5ms, proxy.ts: 10.5s, application-code: 23ms)
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login?page=2 200 in 10.7s (next.js: 6ms, proxy.ts: 5ms, application-code: 10.7s)
+  └─ ƒ login(null, {}) in 10701ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login?page=2 200 in 10.7s (next.js: 8ms, proxy.ts: 7ms, application-code: 10.7s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 10717ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login?page=2 200 in 10.7s (next.js: 7ms, proxy.ts: 8ms, application-code: 10.7s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 10718ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login?page=2 200 in 10.7s (next.js: 8ms, proxy.ts: 9ms, application-code: 10.7s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 10663ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login?page=2 200 in 10.7s (next.js: 9ms, proxy.ts: 10ms, application-code: 10.7s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 10714ms app/(auth)/actions.ts
+TypeError: fetch failed
+    at async login (app/(auth)/actions.ts:16:23)
+  14 |   try {
+  15 |     const supabase = await createClient()
+> 16 |     const { error } = await supabase.auth.signInWithPassword({ email, password })
+     |                       ^
+  17 |     if (error) return { error: error.message }
+  18 |     destination = "/dashboard"
+  19 |   } catch (err) { {
+  [cause]: Error [ConnectTimeoutError]: Connect Timeout Error (attempted address: slfbxbdfkicusphsiunq.supabase.co:443, timeout: 10000ms)
+      at ignore-listed frames {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+ POST /login?page=2 200 in 10.8s (next.js: 12ms, proxy.ts: 12ms, application-code: 10.8s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 10768ms app/(auth)/actions.ts
+ GET /dashboard 200 in 1365ms (next.js: 9ms, proxy.ts: 350ms, application-code: 1007ms)
+ POST /login?page=2 303 in 3.3s (next.js: 8ms, proxy.ts: 7ms, application-code: 3.3s)
+  └─ ƒ login({"error":"fetch failed"}, {}) in 1881ms app/(auth)/actions.ts
+ GET /profile 200 in 2.2s (next.js: 139ms, proxy.ts: 1104ms, application-code: 942ms)
+ GET /dashboard 200 in 1417ms (next.js: 7ms, proxy.ts: 1339ms, application-code: 71ms)
+ GET /dashboard 200 in 511ms (next.js: 4ms, proxy.ts: 466ms, application-code: 41ms)
+ GET /dashboard 200 in 412ms (next.js: 5ms, proxy.ts: 355ms, application-code: 52ms)
+ GET /index 200 in 1199ms (next.js: 104ms, proxy.ts: 1058ms, application-code: 37ms)
+ GET /grants 200 in 453ms (next.js: 50ms, proxy.ts: 385ms, application-code: 17ms)
+ GET /index 200 in 385ms (next.js: 4ms, proxy.ts: 351ms, application-code: 30ms)
+ GET /profile 200 in 2.2s (next.js: 6ms, proxy.ts: 418ms, application-code: 1821ms)
+ GET /dashboard 200 in 1013ms (next.js: 5ms, proxy.ts: 968ms, application-code: 40ms)
+ GET /dashboard 200 in 397ms (next.js: 4ms, proxy.ts: 364ms, application-code: 29ms)
+ GET /dashboard?page=2 200 in 3.7s (next.js: 14ms, proxy.ts: 1560ms, application-code: 2.1s)
+ GET /dashboard?page=3 200 in 1903ms (next.js: 11ms, proxy.ts: 1095ms, application-code: 796ms)
+✓ Compiled in 54ms
+ GET /grants 200 in 1205ms (next.js: 8ms, proxy.ts: 1165ms, application-code: 31ms)
+ GET /dashboard 200 in 417ms (next.js: 29ms, proxy.ts: 383ms, application-code: 5ms)
+ GET /dashboard 200 in 360ms (next.js: 3ms, proxy.ts: 339ms, application-code: 18ms)
+ GET /profile 200 in 2.3s (next.js: 13ms, proxy.ts: 1127ms, application-code: 1137ms)
+ GET /dashboard?page=2 200 in 1204ms (next.js: 7ms, proxy.ts: 1163ms, application-code: 34ms)
+ GET /dashboard?page=3 200 in 529ms (next.js: 5ms, proxy.ts: 487ms, application-code: 37ms)
+ GET /dashboard?page=2 200 in 1212ms (next.js: 4ms, proxy.ts: 1179ms, application-code: 29ms)
+✓ Compiled in 21ms
+ GET /dashboard?page=1 200 in 1575ms (next.js: 19ms, proxy.ts: 1517ms, application-code: 39ms)
+ GET /dashboard?page=2 200 in 1024ms (next.js: 9ms, proxy.ts: 982ms, application-code: 34ms)
+ GET /dashboard?page=3 200 in 392ms (next.js: 6ms, proxy.ts: 348ms, application-code: 38ms)
+ GET /dashboard?page=4 200 in 1835ms (next.js: 6ms, proxy.ts: 378ms, application-code: 1452ms)
+ GET /dashboard?page=5 200 in 3.4s (next.js: 22ms, proxy.ts: 1617ms, application-code: 1731ms)
+ GET /dashboard?page=5 200 in 373ms (next.js: 6ms, proxy.ts: 327ms, application-code: 41ms)
+✓ Compiled in 268ms
+✓ Compiled in 145ms
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard?page=5 200 in 3.0s (next.js: 127ms, proxy.ts: 1885ms, application-code: 1030ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard?page=5 200 in 1634ms (next.js: 1980µs, proxy.ts: 1032ms, application-code: 600ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard?page=5 200 in 947ms (next.js: 21ms, proxy.ts: 360ms, application-code: 566ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard?page=5 200 in 1012ms (next.js: 1972µs, proxy.ts: 362ms, application-code: 648ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard?page=5 200 in 1063ms (next.js: 16ms, proxy.ts: 437ms, application-code: 610ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard?page=5 200 in 954ms (next.js: 21ms, proxy.ts: 389ms, application-code: 544ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+ GET /dashboard?page=5 200 in 898ms (next.js: 15ms, proxy.ts: 369ms, application-code: 514ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /grants 200 in 1833ms (next.js: 41ms, proxy.ts: 1772ms, application-code: 20ms)
+ GET /profile 200 in 2.1s (next.js: 26ms, proxy.ts: 1029ms, application-code: 1015ms)
+ GET /dashboard 200 in 3.2s (next.js: 14ms, proxy.ts: 1057ms, application-code: 2.1s)
+ GET /dashboard 200 in 416ms (next.js: 4ms, proxy.ts: 378ms, application-code: 34ms)
+ GET /profile 200 in 2.1s (next.js: 14ms, proxy.ts: 1197ms, application-code: 853ms)
+ GET /dashboard 200 in 458ms (next.js: 4ms, proxy.ts: 424ms, application-code: 30ms)
+ GET /dashboard 200 in 461ms (next.js: 4ms, proxy.ts: 427ms, application-code: 31ms)
+Error: Route "/profile": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 307 in 1305ms (next.js: 5ms, proxy.ts: 370ms, application-code: 930ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 200 in 1795ms (next.js: 1080µs, proxy.ts: 1019ms, application-code: 775ms)
+ GET /dashboard 200 in 1202ms (next.js: 4ms, proxy.ts: 357ms, application-code: 841ms)
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 200 in 2.0s (next.js: 16ms, proxy.ts: 1149ms, application-code: 864ms)
+[browser] Uncaught TypeError: Cannot use 'in' operator to search for 'headCacheNode' in null
+[browser] Uncaught Error: Should not already be working.
+ GET /profile 200 in 2.4s (next.js: 6ms, proxy.ts: 1588ms, application-code: 780ms)
+[browser] Uncaught Error: Should not already be working.
+ GET /profile 200 in 1879ms (next.js: 6ms, proxy.ts: 1075ms, application-code: 798ms)
+ GET /login 200 in 51ms (next.js: 29ms, proxy.ts: 5ms, application-code: 17ms)
+ POST /profile 303 in 464ms (next.js: 5ms, proxy.ts: 7ms, application-code: 452ms)
+  └─ ƒ logout() in 379ms app/(auth)/actions.ts
+ GET /login 200 in 26ms (next.js: 1435µs, proxy.ts: 1757µs, application-code: 23ms)
+ POST /dashboard 303 in 44ms (next.js: 4ms, proxy.ts: 3ms, application-code: 37ms)
+  └─ ƒ logout() in 2ms app/(auth)/actions.ts
+ POST /login 200 in 68ms (next.js: 4ms, proxy.ts: 10ms, application-code: 53ms)
+ GET /login 200 in 24ms (next.js: 1633µs, proxy.ts: 2ms, application-code: 20ms)
+ POST /dashboard 303 in 40ms (next.js: 3ms, proxy.ts: 4ms, application-code: 33ms)
+  └─ ƒ logout() in 3ms app/(auth)/actions.ts
+ POST /login 200 in 60ms (next.js: 5ms, proxy.ts: 6ms, application-code: 49ms)
+ GET /login 200 in 26ms (next.js: 1830µs, proxy.ts: 2ms, application-code: 22ms)
+ POST /dashboard 303 in 38ms (next.js: 1670µs, proxy.ts: 2ms, application-code: 33ms)
+  └─ ƒ logout() in 2ms app/(auth)/actions.ts
+ POST /login 200 in 46ms (next.js: 1833µs, proxy.ts: 3ms, application-code: 42ms)
+ GET /login 200 in 22ms (next.js: 1329µs, proxy.ts: 1739µs, application-code: 19ms)
+ POST /dashboard 303 in 33ms (next.js: 1577µs, proxy.ts: 2ms, application-code: 29ms)
+  └─ ƒ logout() in 2ms app/(auth)/actions.ts
+ POST /login 200 in 59ms (next.js: 6ms, proxy.ts: 7ms, application-code: 46ms)
+[proxy] no session cookie → /login  (from: /)
+ GET /login 200 in 97ms (next.js: 3ms, proxy.ts: 4ms, application-code: 90ms)
+ GET /dashboard 200 in 1217ms (next.js: 7ms, proxy.ts: 369ms, application-code: 841ms)
+ POST /login 303 in 2.5s (next.js: 4ms, proxy.ts: 5ms, application-code: 2.5s)
+  └─ ƒ login(null, {}) in 1228ms app/(auth)/actions.ts
+ GET /profile 200 in 1495ms (next.js: 4ms, proxy.ts: 511ms, application-code: 980ms)
+ GET /dashboard 200 in 1222ms (next.js: 4ms, proxy.ts: 1159ms, application-code: 59ms)
+ GET /dashboard 200 in 507ms (next.js: 6ms, proxy.ts: 462ms, application-code: 40ms)
+ GET /profile 200 in 5.2s (next.js: 15ms, proxy.ts: 4.0s, application-code: 1128ms)
+ GET /profile 200 in 1897ms (next.js: 8ms, proxy.ts: 1006ms, application-code: 883ms)
+ GET /dashboard 200 in 1100ms (next.js: 9ms, proxy.ts: 1040ms, application-code: 51ms)
+ GET /dashboard 200 in 403ms (next.js: 5ms, proxy.ts: 355ms, application-code: 43ms)
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /dashboard 200 in 6.8s (next.js: 22ms, proxy.ts: 3.2s, application-code: 3.5s)
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 200 in 1812ms (next.js: 21ms, proxy.ts: 1022ms, application-code: 769ms)
+ GET /profile 200 in 1721ms (next.js: 2ms, proxy.ts: 982ms, application-code: 736ms)
+ GET /dashboard 200 in 393ms (next.js: 7ms, proxy.ts: 346ms, application-code: 40ms)
+ GET /dashboard 200 in 399ms (next.js: 5ms, proxy.ts: 351ms, application-code: 42ms)
+ GET /profile 200 in 1336ms (next.js: 3ms, proxy.ts: 380ms, application-code: 953ms)
+ GET /dashboard 200 in 1057ms (next.js: 8ms, proxy.ts: 1016ms, application-code: 33ms)
+ GET /dashboard 200 in 379ms (next.js: 4ms, proxy.ts: 349ms, application-code: 26ms)
+ GET /profile 200 in 2.6s (next.js: 27ms, proxy.ts: 1483ms, application-code: 1056ms)
+ GET /dashboard 200 in 369ms (next.js: 5ms, proxy.ts: 334ms, application-code: 31ms)
+ GET /dashboard 200 in 398ms (next.js: 6ms, proxy.ts: 352ms, application-code: 41ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /dashboard 200 in 1947ms (next.js: 22ms, proxy.ts: 1036ms, application-code: 889ms)
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+TypeError: fetch failed
+    at ignore-listed frames {
+  [cause]: Error: read ECONNRESET
+      at ignore-listed frames {
+    errno: -54,
+    code: 'ECONNRESET',
+    syscall: 'read'
+  }
+}
+Error [AbortError]: This operation was aborted
+    at ignore-listed frames {
+  code: 20,
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25
+}
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /dashboard 200 in 11.1s (next.js: 17ms, proxy.ts: 7.4s, application-code: 3.7s)
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 200 in 1763ms (next.js: 8ms, proxy.ts: 983ms, application-code: 771ms)
+ GET /index 200 in 420ms (next.js: 34ms, proxy.ts: 367ms, application-code: 19ms)
+ GET /profile 200 in 1719ms (next.js: 5ms, proxy.ts: 978ms, application-code: 737ms)
+ GET /profile 200 in 1097ms (next.js: 4ms, proxy.ts: 360ms, application-code: 733ms)
+ GET /dashboard 200 in 396ms (next.js: 6ms, proxy.ts: 353ms, application-code: 36ms)
+ GET /dashboard 200 in 395ms (next.js: 5ms, proxy.ts: 350ms, application-code: 41ms)
+ GET /profile 200 in 1120ms (next.js: 4ms, proxy.ts: 378ms, application-code: 737ms)
+ GET /dashboard 200 in 1142ms (next.js: 4ms, proxy.ts: 1111ms, application-code: 28ms)
+ GET /dashboard 200 in 407ms (next.js: 3ms, proxy.ts: 377ms, application-code: 27ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /dashboard 200 in 2.5s (next.js: 20ms, proxy.ts: 1489ms, application-code: 960ms)
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 200 in 1209ms (next.js: 8ms, proxy.ts: 383ms, application-code: 818ms)
+ GET /dashboard 200 in 398ms (next.js: 6ms, proxy.ts: 341ms, application-code: 51ms)
+ GET /dashboard 200 in 1117ms (next.js: 5ms, proxy.ts: 1078ms, application-code: 33ms)
+ GET /dashboard 200 in 459ms (next.js: 5ms, proxy.ts: 413ms, application-code: 41ms)
+ GET /dashboard 200 in 1010ms (next.js: 5ms, proxy.ts: 977ms, application-code: 29ms)
+ GET /dashboard 200 in 384ms (next.js: 2ms, proxy.ts: 359ms, application-code: 23ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /dashboard 200 in 2.1s (next.js: 6ms, proxy.ts: 1075ms, application-code: 1041ms)
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET / 307 in 520ms (next.js: 101ms, proxy.ts: 371ms, application-code: 49ms)
+Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 200 in 831ms (next.js: 6ms, proxy.ts: 364ms, application-code: 461ms)
+ GET /dashboard 200 in 1278ms (next.js: 4ms, proxy.ts: 348ms, application-code: 927ms)
+[browser] Error: Route "/dashboard": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Layout (app/(dashboard)/layout.tsx:7:50)
+   5 | export default async function Layout({ children }: { children: React.ReactNode }) {
+   6 |   const supabase = await createClient()
+>  7 |   const { data: { user } } = await supabase.auth.getUser()
+     |                                                  ^
+   8 |   if (!user) redirect("/login")
+   9 |
+  10 |   const { data: researcher } = await supabase
+ GET /profile 200 in 1147ms (next.js: 6ms, proxy.ts: 366ms, application-code: 774ms)
+ GET /dashboard 200 in 464ms (next.js: 5ms, proxy.ts: 417ms, application-code: 41ms)
+ GET /dashboard 200 in 404ms (next.js: 5ms, proxy.ts: 359ms, application-code: 41ms)
+[?25h
