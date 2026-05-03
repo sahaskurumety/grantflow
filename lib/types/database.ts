@@ -61,6 +61,7 @@ export interface Database {
           venue: string | null
           doi: string | null
           embedding: string | null
+          origin: "orcid" | "manual"
           created_at: string
         }
         Insert: {
@@ -72,6 +73,7 @@ export interface Database {
           venue?: string | null
           doi?: string | null
           embedding?: string | null
+          origin?: "orcid" | "manual"
           created_at?: string
         }
         Update: {
@@ -83,6 +85,7 @@ export interface Database {
           venue?: string | null
           doi?: string | null
           embedding?: string | null
+          origin?: "orcid" | "manual"
           created_at?: string
         }
         Relationships: []

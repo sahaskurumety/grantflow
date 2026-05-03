@@ -1,6 +1,6 @@
 import { type NextRequest } from "next/server"
 import { z } from "zod"
-import { createClient } from "@/lib/supabase/server"
+import { createClient, createServiceClient } from "@/lib/supabase/server"
 import { embedBatch } from "@/services/ai/embeddings"
 import { generateResearchPersona, extractCapabilityChunks } from "@/services/ai/claude"
 
@@ -70,9 +70,14 @@ export async function POST(request: NextRequest): Promise<Response> {
     return Response.json({ error: "Researcher profile not found" }, { status: 404 })
   }
 
+  const { signal } = request
+
   const stream = new ReadableStream({
     async start(controller) {
-      const emit = (event: SyncEvent) => controller.enqueue(line(event))
+      // Wrap enqueue so it silently drops events after client disconnects.
+      const emit = (event: SyncEvent) => {
+        try { controller.enqueue(line(event)) } catch { /* client gone */ }
+      }
 
       try {
         // ── Step 1: Fetch ORCID (0 → 5%) ──────────────────────────────────────
@@ -129,14 +134,27 @@ export async function POST(request: NextRequest): Promise<Response> {
           allEmbeddings.push(...embeddings)
         }
 
+        // ── Abort gate ─────────────────────────────────────────────────────────
+        // Check before ANY database write. Steps 1-2 are pure computation so
+        // aborting there leaves the profile untouched — which is exactly what
+        // the user expects when they hit Stop.
+        if (signal.aborted) {
+          controller.close()
+          return
+        }
+
         // ── Step 3: Write publications (50 → 55%) ──────────────────────────────
         emit({ type: "log",      message: "Writing publications to database…" })
         emit({ type: "progress", pct: 50, message: "" })
 
-        const { error: deleteError } = await supabase
+        // Use service role to delete orcid entries — RLS restricts
+        // client-level deletes to manual entries only.
+        const serviceSupabase = createServiceClient()
+        const { error: deleteError } = await serviceSupabase
           .from("publications")
           .delete()
           .eq("researcher_id", researcher.id)
+          .eq("origin", "orcid")
 
         if (deleteError) {
           emit({ type: "error", message: `DB delete error: ${deleteError.message}` })
@@ -151,6 +169,7 @@ export async function POST(request: NextRequest): Promise<Response> {
           year:     p.year,
           venue:    p.venue,
           doi:      p.doi,
+          origin:   "orcid" as const,
           embedding: JSON.stringify(allEmbeddings[i]),
         }))
 
@@ -168,9 +187,14 @@ export async function POST(request: NextRequest): Promise<Response> {
 
         emit({ type: "progress", pct: 55, message: "" })
 
-        // ── Step 4: Research Persona (55 → 60%) ────────────────────────────────
-        emit({ type: "log",      message: "Generating Research Persona…" })
-        const persona = await generateResearchPersona(pubs)
+        // ── Step 4: Unified Research Persona (55 → 60%) ───────────────────────
+        // Query ALL publications (orcid + manual) for a combined persona.
+        emit({ type: "log", message: "Generating unified Research DNA persona…" })
+        const { data: allPubs } = await supabase
+          .from("publications")
+          .select("title, year, venue, origin")
+          .eq("researcher_id", researcher.id)
+        const persona = await generateResearchPersona(allPubs ?? pubs.map(p => ({ ...p, origin: "orcid" as const })))
         emit({ type: "log",      message: `Persona: ${persona}` })
         emit({ type: "persona",  message: persona })
         emit({ type: "progress", pct: 60, message: "" })
@@ -290,8 +314,10 @@ export async function POST(request: NextRequest): Promise<Response> {
           message: `Sync complete — ${pubs.length} papers · ${insertedCount} capability chunks indexed.`,
         })
       } catch (err) {
-        const message = err instanceof Error ? err.message : "Unknown error"
-        emit({ type: "error", message: `Sync failed: ${message}` })
+        if (!signal.aborted) {
+          const message = err instanceof Error ? err.message : "Unknown error"
+          emit({ type: "error", message: `Sync failed: ${message}` })
+        }
       } finally {
         controller.close()
       }

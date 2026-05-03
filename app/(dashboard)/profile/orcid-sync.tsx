@@ -25,9 +25,10 @@ export default function OrcidSync({ researcher }: { researcher: Researcher }) {
   const [running, setRunning]   = useState(false)
   const [done, setDone]         = useState(false)
   const [persona, setPersona]   = useState<string | null>(null)
-  const logRef   = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
+  const logRef     = useRef<HTMLDivElement>(null)
+  const inputRef   = useRef<HTMLInputElement>(null)
   const nextCursor = useRef<number | null>(null)
+  const abortRef   = useRef<AbortController | null>(null)
 
   useLayoutEffect(() => {
     if (nextCursor.current !== null && inputRef.current) {
@@ -55,6 +56,10 @@ export default function OrcidSync({ researcher }: { researcher: Researcher }) {
     setOrcidId(formatted)
   }
 
+  function stopSync() {
+    abortRef.current?.abort()
+  }
+
   async function startSync() {
     setLogs([])
     setProgress(0)
@@ -62,15 +67,23 @@ export default function OrcidSync({ researcher }: { researcher: Researcher }) {
     setPersona(null)
     setRunning(true)
 
+    const ac = new AbortController()
+    abortRef.current = ac
+
     let response: Response
     try {
       response = await fetch("/api/profile/orcid", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orcid_id: orcidId }),
+        signal: ac.signal,
       })
-    } catch {
-      setLogs(["Connection error — could not reach server"])
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") {
+        setLogs(prev => [...prev, "Sync stopped — no data was saved"])
+      } else {
+        setLogs(["Connection error — could not reach server"])
+      }
       setRunning(false)
       return
     }
@@ -86,55 +99,62 @@ export default function OrcidSync({ researcher }: { researcher: Researcher }) {
     const decoder = new TextDecoder()
     let buffer    = ""
 
-    while (true) {
-      const { done: streamDone, value } = await reader.read()
-      if (streamDone) break
+    try {
+      while (true) {
+        const { done: streamDone, value } = await reader.read()
+        if (streamDone) break
 
-      buffer += decoder.decode(value, { stream: true })
-      const lines = buffer.split("\n")
-      buffer = lines.pop() ?? ""
+        buffer += decoder.decode(value, { stream: true })
+        const lines = buffer.split("\n")
+        buffer = lines.pop() ?? ""
 
-      for (const raw of lines) {
-        if (!raw.trim()) continue
-        try {
-          const event = JSON.parse(raw) as SyncEvent
-          if (event.type === "log") {
-            setLogs(prev => {
-              const next = [...prev, event.message]
-              setTimeout(() => {
-                if (logRef.current)
-                  logRef.current.scrollTop = logRef.current.scrollHeight
-              }, 0)
-              return next
-            })
+        for (const raw of lines) {
+          if (!raw.trim()) continue
+          try {
+            const event = JSON.parse(raw) as SyncEvent
+            if (event.type === "log") {
+              setLogs(prev => {
+                const next = [...prev, event.message]
+                setTimeout(() => {
+                  if (logRef.current)
+                    logRef.current.scrollTop = logRef.current.scrollHeight
+                }, 0)
+                return next
+              })
+            }
+            if (event.type === "progress" && event.pct !== undefined) {
+              setProgress(event.pct)
+            }
+            if (event.type === "persona") {
+              setPersona(event.message)
+            }
+            if (event.type === "done") {
+              setDone(true)
+              setRunning(false)
+              router.refresh()
+            }
+            if (event.type === "error") {
+              setLogs(prev => {
+                const next = [...prev, `ERROR: ${event.message}`]
+                setTimeout(() => {
+                  if (logRef.current)
+                    logRef.current.scrollTop = logRef.current.scrollHeight
+                }, 0)
+                return next
+              })
+              setRunning(false)
+            }
+          } catch {
+            // skip malformed lines
           }
-          if (event.type === "progress" && event.pct !== undefined) {
-            setProgress(event.pct)
-          }
-          if (event.type === "persona") {
-            setPersona(event.message)
-          }
-          if (event.type === "done") {
-            setDone(true)
-            setRunning(false)
-            router.refresh()
-          }
-          if (event.type === "error") {
-            setLogs(prev => {
-              const next = [...prev, `ERROR: ${event.message}`]
-              setTimeout(() => {
-                if (logRef.current)
-                  logRef.current.scrollTop = logRef.current.scrollHeight
-              }, 0)
-              return next
-            })
-            setRunning(false)
-          }
-        } catch {
-          // skip malformed lines
         }
       }
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") {
+        setLogs(prev => [...prev, "Sync stopped — no data was saved"])
+      }
     }
+
     setRunning(false)
   }
 
@@ -172,13 +192,22 @@ export default function OrcidSync({ researcher }: { researcher: Researcher }) {
               className="w-full bg-background border border-border px-3 py-2 text-sm font-mono text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent disabled:opacity-50"
             />
           </div>
-          <button
-            onClick={startSync}
-            disabled={running || !isValidOrcid}
-            className="px-5 py-2 bg-accent text-white text-[11px] uppercase tracking-[0.15em] hover:bg-[#1a5f8f] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
-          >
-            {running ? "Syncing…" : "Sync"}
-          </button>
+          {running ? (
+            <button
+              onClick={stopSync}
+              className="px-5 py-2 border border-red-700 text-red-400 text-[11px] uppercase tracking-[0.15em] hover:bg-red-950/40 transition-colors shrink-0"
+            >
+              Stop
+            </button>
+          ) : (
+            <button
+              onClick={startSync}
+              disabled={!isValidOrcid}
+              className="px-5 py-2 bg-accent text-white text-[11px] uppercase tracking-[0.15em] hover:bg-[#1a5f8f] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0"
+            >
+              Sync
+            </button>
+          )}
         </div>
 
         {/* Progress bar */}

@@ -65,21 +65,27 @@ Write the "${sectionTitle}" section now. Be concise and specific. Respect any pa
 // ── Research Persona ──────────────────────────────────────────────────────────
 
 export async function generateResearchPersona(
-  papers: Array<{ title: string; year: number | null; venue: string | null }>,
+  papers: Array<{ title: string; year: number | null; venue: string | null; origin?: "orcid" | "manual" }>,
 ): Promise<string> {
-  const list = papers
-    .slice(0, 20)
-    .map(p => `- ${p.title}${p.year ? ` (${p.year})` : ""}${p.venue ? `, ${p.venue}` : ""}`)
-    .join("\n")
+  const orcidPapers  = papers.filter(p => !p.origin || p.origin === "orcid")
+  const manualPapers = papers.filter(p => p.origin === "manual")
+
+  const formatList = (ps: typeof papers) =>
+    ps.slice(0, 15)
+      .map(p => `- ${p.title}${p.year ? ` (${p.year})` : ""}${p.venue ? `, ${p.venue}` : ""}`)
+      .join("\n")
+
+  const sections: string[] = []
+  if (orcidPapers.length > 0)  sections.push(`ORCID-verified publications:\n${formatList(orcidPapers)}`)
+  if (manualPapers.length > 0) sections.push(`Google Scholar import:\n${formatList(manualPapers)}`)
 
   const { text } = await generateText({
     model: anthropic(MODEL),
     system: `You are a research analyst. Reply with exactly one sentence — no preamble, no quotation marks.`,
-    prompt: `Based on these publications, write a single-sentence research persona.
+    prompt: `Based on ALL of the following publications, write a single unified research persona sentence.
 Format: Specialist in [primary field] with a focus on [specific area, method, or application].
 
-Publications:
-${list}`,
+${sections.join("\n\n")}`,
     temperature: 0.3,
     maxOutputTokens: 120,
   })

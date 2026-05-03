@@ -1,7 +1,16 @@
 import { createServerClient } from "@supabase/ssr"
+import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 import { cookies } from "next/headers"
 import type { Database } from "@/lib/types/database"
 import { assertEnv } from "@/lib/utils"
+
+// Bypasses RLS — use only in server-side API routes for privileged operations.
+export function createServiceClient() {
+  return createSupabaseClient<Database>(
+    assertEnv("NEXT_PUBLIC_SUPABASE_URL"),
+    assertEnv("SUPABASE_SERVICE_ROLE_KEY"),
+  )
+}
 
 export async function createClient() {
   const url     = assertEnv("NEXT_PUBLIC_SUPABASE_URL")
