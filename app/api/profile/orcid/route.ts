@@ -207,8 +207,8 @@ export async function POST(request: NextRequest): Promise<Response> {
           .delete()
           .eq("researcher_id", researcher.id)
 
-        const capBatches  = Math.ceil(pubs.length / CAP_CLAUDE_BATCH)
-        const allChunks: string[] = []
+        const capBatches = Math.ceil(pubs.length / CAP_CLAUDE_BATCH)
+        const allChunks: Array<{ text: string; sourceTitle: string }> = []
 
         for (let i = 0; i < capBatches; i++) {
           const batchStart = i * CAP_CLAUDE_BATCH
@@ -227,9 +227,10 @@ export async function POST(request: NextRequest): Promise<Response> {
 
           try {
             const capArrays = await extractCapabilityChunks(batch)
-            for (const caps of capArrays) {
-              for (const cap of caps) {
-                if (cap.trim()) allChunks.push(cap.trim())
+            for (let j = 0; j < capArrays.length; j++) {
+              const sourceTitle = batch[j]?.title ?? "Unknown"
+              for (const cap of capArrays[j]) {
+                if (cap.trim()) allChunks.push({ text: cap.trim(), sourceTitle })
               }
             }
             emit({ type: "log", message: `  → ${allChunks.length} chunks accumulated` })
@@ -248,7 +249,7 @@ export async function POST(request: NextRequest): Promise<Response> {
         let chunkEmbeddings: number[][] = []
         if (allChunks.length > 0) {
           try {
-            chunkEmbeddings = await embedBatch(allChunks)
+            chunkEmbeddings = await embedBatch(allChunks.map(c => c.text))
             emit({ type: "log", message: `  → ${chunkEmbeddings.length} embeddings generated` })
           } catch (err) {
             const reason = err instanceof Error ? err.message : String(err)
@@ -265,7 +266,8 @@ export async function POST(request: NextRequest): Promise<Response> {
           const indexRows = allChunks.map((chunk, i) => ({
             researcher_id:    researcher.id,
             rfp_id:           null as string | null,
-            capability_chunk: chunk,
+            capability_chunk: chunk.text,
+            source_title:     chunk.sourceTitle,
             embedding:        JSON.stringify(chunkEmbeddings[i]),
           }))
 

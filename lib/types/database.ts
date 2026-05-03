@@ -159,8 +159,10 @@ export interface Database {
           rfp_id: string | null
           researcher_id: string
           capability_chunk: string
+          source_title: string | null
           embedding: string | null
           score: number | null
+          is_active: boolean
           created_at: string
         }
         Insert: {
@@ -168,8 +170,10 @@ export interface Database {
           rfp_id?: string | null
           researcher_id: string
           capability_chunk: string
+          source_title?: string | null
           embedding?: string | null
           score?: number | null
+          is_active?: boolean
           created_at?: string
         }
         Update: {
@@ -177,8 +181,10 @@ export interface Database {
           rfp_id?: string | null
           researcher_id?: string
           capability_chunk?: string
+          source_title?: string | null
           embedding?: string | null
           score?: number | null
+          is_active?: boolean
           created_at?: string
         }
         Relationships: []

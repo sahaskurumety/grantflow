@@ -2,14 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { LayoutDashboard, FileText, Search, User, LogOut } from "lucide-react"
+import { LayoutDashboard, FileText, Dna, User, LogOut } from "lucide-react"
 import { logout } from "@/app/(auth)/actions"
 
 const NAV_ITEMS = [
-  { label: "Dashboard",   href: "/dashboard", icon: LayoutDashboard },
-  { label: "Grants",      href: "/grants",    icon: FileText },
-  { label: "Grant Index", href: "/index",     icon: Search },
-  { label: "Profile",     href: "/profile",   icon: User },
+  { label: "Dashboard",     href: "/dashboard", icon: LayoutDashboard },
+  { label: "Grants",        href: "/grants",    icon: FileText },
+  { label: "Researcher DNA", href: "/index",    icon: Dna },
+  { label: "Profile",       href: "/profile",   icon: User },
 ] as const
 
 interface Props {

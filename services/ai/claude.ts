@@ -93,6 +93,29 @@ ${sections.join("\n\n")}`,
   return text.trim()
 }
 
+// ── Persona from active capability chunks ─────────────────────────────────────
+
+export async function generatePersonaFromChunks(chunks: string[]): Promise<string> {
+  const sample = chunks
+    .slice(0, 24)
+    .map((c, i) => `${i + 1}. ${c}`)
+    .join("\n")
+
+  const { text } = await generateText({
+    model: anthropic(MODEL),
+    system: `You are a research analyst. Reply with exactly one sentence — no preamble, no quotation marks.`,
+    prompt: `Based on these active capability chunks from a researcher's grant index, write a single unified research persona sentence.
+Format: Specialist in [primary field] with a focus on [specific area, method, or application].
+
+Chunks:
+${sample}`,
+    temperature: 0.3,
+    maxOutputTokens: 120,
+  })
+
+  return text.trim()
+}
+
 // ── Capability Chunk Extraction ───────────────────────────────────────────────
 
 export async function extractCapabilityChunks(
