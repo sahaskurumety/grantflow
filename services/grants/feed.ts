@@ -1,5 +1,3 @@
-import { cacheLife } from "next/cache"
-
 // ── Public types ─────────────────────────────────────────────────────────────
 
 export interface GrantOpportunity {
@@ -43,9 +41,6 @@ const PAGE_SIZE = 25
 // ── Cached fetcher ────────────────────────────────────────────────────────────
 
 export async function fetchGrantsFeed(page = 1): Promise<GrantsFeedResult> {
-  "use cache"
-  cacheLife("hours")
-
   const startRecordNum = (page - 1) * PAGE_SIZE
 
   const res = await fetch(ENDPOINT, {
