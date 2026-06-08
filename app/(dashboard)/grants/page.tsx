@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server"
 import { scoreGrantsForResearcher } from "@/services/rag/scoring"
 import type { ScoredGrant } from "@/services/rag/scoring"
 import RefreshButton from "./refresh-button"
+import DraftProposalButton from "./draft-proposal-button"
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -69,8 +70,8 @@ export default async function GrantsPage({
   const hasPrev = page > 1
   const hasNext = end < totalCount
 
-  const navBtn     = "flex items-center px-3 py-1 border text-[11px] uppercase tracking-[0.12em] font-mono transition-colors"
-  const activeNav  = `${navBtn} border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-200`
+  const navBtn      = "flex items-center px-3 py-1 border text-[11px] uppercase tracking-[0.12em] font-mono transition-colors"
+  const activeNav   = `${navBtn} border-zinc-700 text-zinc-400 hover:border-zinc-500 hover:text-zinc-200`
   const disabledNav = `${navBtn} border-zinc-800 text-zinc-700 cursor-not-allowed`
 
   return (
@@ -78,9 +79,9 @@ export default async function GrantsPage({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-sm font-semibold text-foreground">Matched Grants</h1>
+          <h1 className="text-sm font-semibold text-foreground">Grant Discovery</h1>
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            Federal opportunities ranked by alignment with your research
+            Grant opportunities ranked by alignment with your research DNA
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -124,9 +125,9 @@ export default async function GrantsPage({
           </div>
 
           {/* Column headers */}
-          <div className="grid grid-cols-[160px_1fr_90px_80px_110px] px-4 py-1.5 border-b border-zinc-800 bg-zinc-950">
-            {(["Grant ID", "Title", "Agency", "Match", "Close Date"] as const).map(h => (
-              <span key={h} className="text-[10px] uppercase tracking-[0.1em] text-zinc-600 font-semibold">
+          <div className="grid grid-cols-[150px_1fr_80px_70px_100px_110px] gap-2 px-4 py-1.5 border-b border-zinc-800 bg-zinc-950">
+            {(["Grant ID", "Title", "Agency", "Match", "Close Date", ""] as const).map((h, i) => (
+              <span key={i} className="text-[10px] uppercase tracking-[0.1em] text-zinc-600 font-semibold">
                 {h}
               </span>
             ))}
@@ -140,27 +141,30 @@ export default async function GrantsPage({
                 : undefined
 
               return (
-                <a
+                <div
                   key={g.id}
-                  href={detailUrl}
-                  target={detailUrl ? "_blank" : undefined}
-                  rel={detailUrl ? "noopener noreferrer" : undefined}
                   className={[
-                    "grid grid-cols-[160px_1fr_90px_80px_110px] px-4 py-2.5 items-center",
-                    "border-b border-zinc-800 last:border-b-0",
-                    "hover:bg-zinc-900 transition-colors group",
+                    "grid grid-cols-[150px_1fr_80px_70px_100px_110px] gap-2 px-4 py-2 items-center",
+                    "border-b border-zinc-800 last:border-b-0 group",
                     i % 2 === 0 ? "bg-background" : "bg-[#0c0c0e]",
                   ].join(" ")}
                 >
                   <span className="font-mono text-[11px] text-accent truncate pr-2">
                     {g.opportunityNumber}
                   </span>
-                  <div className="flex items-center gap-2 min-w-0 pr-4">
-                    <span className="text-xs text-foreground truncate">{g.opportunityTitle}</span>
+                  <a
+                    href={detailUrl}
+                    target={detailUrl ? "_blank" : undefined}
+                    rel={detailUrl ? "noopener noreferrer" : undefined}
+                    className="flex items-center gap-2 min-w-0 pr-4 hover:text-accent transition-colors"
+                  >
+                    <span className="text-xs text-foreground truncate group-hover:text-zinc-100">
+                      {g.opportunityTitle}
+                    </span>
                     {detailUrl && (
                       <ExternalLink className="w-3 h-3 text-zinc-600 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
                     )}
-                  </div>
+                  </a>
                   <span className={`font-mono text-[11px] font-semibold truncate ${AGENCY_COLOR[g.agencyCode] ?? "text-zinc-400"}`}>
                     {g.agencyCode}
                   </span>
@@ -170,7 +174,16 @@ export default async function GrantsPage({
                   <span className="font-mono text-[11px] text-zinc-400">
                     {g.closeDate}
                   </span>
-                </a>
+                  <DraftProposalButton
+                    grant={{
+                      grant_id:         g.id,
+                      grant_number:     g.opportunityNumber,
+                      grant_title:      g.opportunityTitle,
+                      grant_agency:     g.agencyCode,
+                      grant_close_date: g.closeDate,
+                    }}
+                  />
+                </div>
               )
             })}
           </div>

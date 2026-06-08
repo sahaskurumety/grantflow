@@ -153,6 +153,81 @@ export interface Database {
         }
         Relationships: []
       }
+      proposals: {
+        Row: {
+          id: string
+          user_id: string
+          researcher_id: string
+          grant_id: string
+          grant_number: string | null
+          grant_title: string
+          grant_agency: string | null
+          grant_close_date: string | null
+          status: "draft" | "in_review" | "submitted" | "archived"
+          content: Json
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          researcher_id: string
+          grant_id: string
+          grant_number?: string | null
+          grant_title: string
+          grant_agency?: string | null
+          grant_close_date?: string | null
+          status?: "draft" | "in_review" | "submitted" | "archived"
+          content?: Json
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          researcher_id?: string
+          grant_id?: string
+          grant_number?: string | null
+          grant_title?: string
+          grant_agency?: string | null
+          grant_close_date?: string | null
+          status?: "draft" | "in_review" | "submitted" | "archived"
+          content?: Json
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      proposal_revisions: {
+        Row: {
+          id: string
+          proposal_id: string
+          user_id: string
+          content: string
+          instruction: string | null
+          kind: "generation" | "refinement" | "manual"
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          proposal_id: string
+          user_id: string
+          content: string
+          instruction?: string | null
+          kind?: "generation" | "refinement" | "manual"
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          proposal_id?: string
+          user_id?: string
+          content?: string
+          instruction?: string | null
+          kind?: "generation" | "refinement" | "manual"
+          created_at?: string
+        }
+        Relationships: []
+      }
       grant_index: {
         Row: {
           id: string
@@ -217,4 +292,6 @@ export type Publication = Database["public"]["Tables"]["publications"]["Row"]
 export type RFP = Database["public"]["Tables"]["rfps"]["Row"]
 export type Grant = Database["public"]["Tables"]["grants"]["Row"]
 export type GrantIndex = Database["public"]["Tables"]["grant_index"]["Row"]
+export type Proposal = Database["public"]["Tables"]["proposals"]["Row"]
+export type ProposalRevision = Database["public"]["Tables"]["proposal_revisions"]["Row"]
 export type GrantStatus = Database["public"]["Enums"]["grant_status"]
