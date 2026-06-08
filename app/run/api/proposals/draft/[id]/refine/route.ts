@@ -5,9 +5,16 @@ import { createClient } from "@/lib/supabase/server"
 import { matchActiveChunks } from "@/services/rag/match-chunks"
 import { assertEnv } from "@/lib/utils"
 
-const anthropic = createAnthropic({
-  apiKey: assertEnv("ANTHROPIC_API_KEY"),
-})
+let anthropic: ReturnType<typeof createAnthropic> | null = null
+
+function getAnthropicClient() {
+  if (!anthropic) {
+    anthropic = createAnthropic({
+      apiKey: assertEnv("ANTHROPIC_API_KEY"),
+    })
+  }
+  return anthropic
+}
 
 const DRAFT_MODEL = "claude-sonnet-4-6"
 
@@ -114,7 +121,7 @@ Apply the instruction surgically — change only what's asked. Do not add a
 preamble or explanation; output is the new draft only.`
 
   const result = streamText({
-    model:       anthropic(DRAFT_MODEL),
+    model:       getAnthropicClient()(DRAFT_MODEL),
     system,
     prompt,
     temperature: 0.3,
