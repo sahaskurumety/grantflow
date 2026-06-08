@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { LayoutDashboard, Compass, FileEdit, Dna, User, LogOut } from "lucide-react"
-import { logout } from "@/app/(auth)/actions"
+import { logout } from "@/app/run/actions"
 
 const NAV_ITEMS = [
   { label: "Dashboard",        href: "/dashboard",  icon: LayoutDashboard },

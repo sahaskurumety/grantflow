@@ -3,9 +3,16 @@ import { streamText, generateText } from "ai"
 import { assertEnv } from "@/lib/utils"
 import type { ContextBundle } from "@/lib/types"
 
-const anthropic = createAnthropic({
-  apiKey: assertEnv("ANTHROPIC_API_KEY"),
-})
+let anthropic: ReturnType<typeof createAnthropic> | null = null
+
+function getAnthropicClient() {
+  if (!anthropic) {
+    anthropic = createAnthropic({
+      apiKey: assertEnv("ANTHROPIC_API_KEY"),
+    })
+  }
+  return anthropic
+}
 
 const MODEL = "claude-opus-4-7"
 
@@ -22,7 +29,7 @@ Format output in LaTeX-compatible markdown (use $...$ for inline math, $$...$$ f
   const prompt = buildPrompt(sectionTitle, context, userInstruction)
 
   return streamText({
-    model: anthropic(MODEL),
+    model: getAnthropicClient()(MODEL),
     system,
     prompt,
     temperature: 0.3,
@@ -80,7 +87,7 @@ export async function generateResearchPersona(
   if (manualPapers.length > 0) sections.push(`Google Scholar import:\n${formatList(manualPapers)}`)
 
   const { text } = await generateText({
-    model: anthropic(MODEL),
+    model: getAnthropicClient()(MODEL),
     system: `You are a research analyst. Reply with exactly one sentence — no preamble, no quotation marks.`,
     prompt: `Based on ALL of the following publications, write a single unified research persona sentence.
 Format: Specialist in [primary field] with a focus on [specific area, method, or application].
@@ -102,7 +109,7 @@ export async function generatePersonaFromChunks(chunks: string[]): Promise<strin
     .join("\n")
 
   const { text } = await generateText({
-    model: anthropic(MODEL),
+    model: getAnthropicClient()(MODEL),
     system: `You are a research analyst. Reply with exactly one sentence — no preamble, no quotation marks.`,
     prompt: `Based on these active capability chunks from a researcher's grant index, write a single unified research persona sentence.
 Format: Specialist in [primary field] with a focus on [specific area, method, or application].
@@ -128,7 +135,7 @@ export async function extractCapabilityChunks(
     .join("\n")
 
   const { text } = await generateText({
-    model: anthropic(MODEL),
+    model: getAnthropicClient()(MODEL),
     system: "You are a research profile analyst. Reply ONLY with valid JSON. No markdown fences, no explanation.",
     prompt: `For each publication below, write exactly 2 capability statements describing the researcher's specific expertise.
 Each statement: one sentence, precise technical language, starting with "Expert in", "Develops", "Specialist in", "Applies", or similar active phrase.
