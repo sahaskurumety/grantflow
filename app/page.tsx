@@ -53,7 +53,7 @@ export default function Home() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Button size="lg" className="bg-primary hover:bg-primary/80 text-primary-foreground font-medium" asChild>
-              <a href="/run">Get Started</a>
+              <a href="https://grantflow2.vercel.app/login" target="_blank" rel="noopener noreferrer">Get Started</a>
             </Button>
             <Button 
               variant="ghost"
@@ -61,7 +61,7 @@ export default function Home() {
               className="border border-muted text-muted-foreground hover:text-foreground hover:border-muted-foreground"
               asChild
             >
-              <a href="/run" className="gap-2">
+              <a href="https://grantflow2.vercel.app/login" target="_blank" rel="noopener noreferrer" className="gap-2">
                 Log In to Dashboard
                 <ArrowRight className="w-4 h-4" />
               </a>
