@@ -3,6 +3,8 @@ import { redirect } from "next/navigation"
 import { FileEdit, ChevronRight } from "lucide-react"
 import { createClient } from "@/lib/supabase/server"
 
+export const dynamic = "force-dynamic"
+
 const AGENCY_COLOR: Record<string, string> = {
   NSF:   "text-blue-400",
   NIH:   "text-green-400",

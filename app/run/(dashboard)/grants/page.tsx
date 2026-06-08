@@ -7,6 +7,8 @@ import type { ScoredGrant } from "@/services/rag/scoring"
 import RefreshButton from "./refresh-button"
 import DraftProposalButton from "./draft-proposal-button"
 
+export const dynamic = "force-dynamic"
+
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
 const PAGE_SIZE = 25

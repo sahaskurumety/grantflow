@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server"
 import { matchActiveChunks, type MatchedChunk } from "@/services/rag/match-chunks"
 import DraftLayout from "./draft-layout"
 
+export const dynamic = "force-dynamic"
+
 interface PageProps {
   params: Promise<{ id: string }>
 }

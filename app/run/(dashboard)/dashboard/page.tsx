@@ -7,6 +7,8 @@ import GrantFeedSection from "./grant-feed-section"
 import type { GrantOpportunity } from "@/services/grants/feed"
 import type { ScoredGrant } from "@/services/rag/scoring"
 
+export const dynamic = "force-dynamic"
+
 // ── Data fetching ─────────────────────────────────────────────────────────────
 
 async function getGrants(page: number): Promise<{

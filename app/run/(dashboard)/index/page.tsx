@@ -5,6 +5,8 @@ import PersonaEditor from "./persona-editor"
 import DnaChunkList, { type ChunkRow } from "./dna-chunk-list"
 import ResetDna from "./reset-dna"
 
+export const dynamic = "force-dynamic"
+
 // ── Page shell — synchronous, renders instantly ───────────────────────────────
 
 export default function ResearcherDnaPage() {

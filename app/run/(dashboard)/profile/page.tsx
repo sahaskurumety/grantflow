@@ -6,6 +6,8 @@ import OrcidSync from "./orcid-sync"
 import BibUpload from "./bib-upload"
 import ResetProfile from "./reset-profile"
 
+export const dynamic = "force-dynamic"
+
 export default async function ProfilePage() {
   const supabase = await createClient()
   const { data: { user }, error: authError } = await supabase.auth.getUser()
