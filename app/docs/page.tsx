@@ -40,7 +40,7 @@ export default function Documentation() {
               </Link>
             </div>
             <Button className="bg-primary hover:bg-primary/80 text-primary-foreground font-medium" asChild>
-              <a href="https://app.grantflow.ai">Launch App</a>
+              <a href="https://grantflow2.vercel.app/login" target="_blank" rel="noopener noreferrer">Launch App</a>
             </Button>
           </div>
         </div>
@@ -288,7 +288,7 @@ export default function Documentation() {
             <div>
               <h4 className="font-serif font-semibold text-foreground mb-4">Product</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="https://app.grantflow.ai" className="hover:text-foreground transition-colors">Launch App</a></li>
+                <li><a href="https://grantflow2.vercel.app/login" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Launch App</a></li>
                 <li><Link href="/" className="hover:text-foreground transition-colors">Home</Link></li>
                 <li><Link href="#" className="hover:text-foreground transition-colors">Contact</Link></li>
               </ul>
