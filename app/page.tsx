@@ -28,7 +28,7 @@ export default function Home() {
                 Terms of Service
               </Link>
               <Button variant="ghost" className="text-muted-foreground border border-muted hover:text-foreground" asChild>
-                <a href="https://app.grantflow.ai">Log In</a>
+                <a href="https://grantflow2.vercel.app/login" target="_blank" rel="noopener noreferrer">Log In</a>
               </Button>
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function Home() {
             <div>
               <h4 className="font-serif font-semibold text-foreground mb-4">Product</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="https://app.grantflow.ai" className="hover:text-foreground transition-colors">Log In to Dashboard</a></li>
+                <li><a href="https://grantflow2.vercel.app/login" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Log In to Dashboard</a></li>
                 <li><Link href="#" className="hover:text-foreground transition-colors">Features</Link></li>
                 <li><Link href="#" className="hover:text-foreground transition-colors">Contact</Link></li>
               </ul>
