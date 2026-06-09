@@ -21,8 +21,8 @@ export default function Home() {
               </Link>
             </div>
             <div className="flex items-center gap-6">
-              <Link href="/privacy" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                Research Privacy
+              <Link href="/docs" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                Documentation
               </Link>
               <Link href="/terms" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
                 Terms of Service
